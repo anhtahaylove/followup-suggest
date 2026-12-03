@@ -2,6 +2,14 @@
 
 All notable changes to this project. Versions before 2.0 were private builds.
 
+## 2.1.1 (2026-12-03)
+
+- Every row of a menu can now be sent together. Many users press Insert all and send every row in one message
+  (about half of all menus with two or more rows in one real store), so a menu that offered both "approve it" and
+  "skip it" forced the user to resolve the contradiction by hand. The rules now ask for one row per open decision: the
+  recommended option, or a row asking Claude to choose and carry out the best one.
+- README line 3 states the current version again (it still said 2.0.9).
+
 ## 2.1.0 (2026-11-21)
 
 - `/fu no 2` (or `/fu no 1 3`) removes rows you do not want from the band and keeps them out of later menus: the model

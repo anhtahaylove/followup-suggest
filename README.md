@@ -1,6 +1,6 @@
 # followup-suggest
 
-Version 2.0.9.
+Version 2.1.1.
 
 A [Claude Code](https://code.claude.com) mod that suggests what to ask next. After a substantial answer it shows 0 to 5
 follow-up prompts in a band right above the input box. Click a row to add that prompt to your draft, review it, press
@@ -40,6 +40,9 @@ Claude Code's own dim prompt suggestion (accepted with Tab) keeps working; this 
   step), **handoff** (prepare a reviewable result) or **answer** (the task waits on your decision: the row is your
   answer, for example one of the options Claude offered). Every row is written as a message you would send, never as a
   question back to you; a fact only you know gets no row.
+- The rows of one menu are meant to be sent together, since many people simply press Insert all: two rows never answer
+  the same decision differently (approve it / skip it). An open decision gets one row, the option Claude recommended,
+  or, when it recommended none, a row asking Claude to pick the best option and carry it out.
 - Model output is treated as untrusted. Before a row is shown:
   - terminal escapes, control, bidi and invisible characters, blank Hangul fillers and combining marks past three in a
     row are stripped (also from menus restored from the store); text carrying Unicode tag characters is dropped;

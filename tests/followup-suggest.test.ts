@@ -113,6 +113,18 @@ test('the session fork supplies the menu: tags, star on the first row, no transc
   expect(seen.haikuCalls).toBe(0)
 })
 
+test('the rules ask for rows that can all be sent together and one row per open decision', async ($, on) => {
+  const seen = fresh()
+  stubs(on, null, 'NONE', seen)
+  await start($)
+  await $.turn.complete({ answer: ANSWER, durationMs: 1000 })
+  for (const p of [seen.forkPrompt, seen.fallbackSystem]) {
+    expect(p).toContain('inserts every row at once')
+    expect(p).toContain('never offer two rows that answer the same decision differently')
+    expect(p).toContain('decide and carry out the option you judge best')
+  }
+})
+
 test('a row that answers a question from Claude carries the Vietnamese answer chip', async ($, on) => {
   const input = 'INPUT: Dùng phương án 2, giữ cổng 8080\nNEXT: Xem diff của file cấu hình'
   stubs(on, input, null, fresh())
